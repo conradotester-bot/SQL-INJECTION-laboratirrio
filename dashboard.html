@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="dashboard-head">
+  <div><div class="eyebrow"><span></span> SESSÃO AUTENTICADA</div><h1>Painel <em>do laboratório</em></h1><p class="subtitle">Bem-vindo, {{ session.display_name }}.</p></div>
+  <form method="post" action="{{ url_for('logout') }}"><button class="ghost-btn">SAIR ↗</button></form>
+</section>
+<section class="stats">
+  <div class="panel stat"><small>USUÁRIO CONECTADO</small><strong>{{ session.username }}</strong></div>
+  <div class="panel stat"><small>NÍVEL DE ACESSO</small><strong>{{ session.role }}</strong></div>
+  <div class="panel stat"><small>MODO UTILIZADO</small><strong>{{ 'VULNERÁVEL' if session.login_mode == 'vulnerable' else 'PROTEGIDO' }}</strong></div>
+</section>
+<section class="panel table-panel">
+  <div class="panel-head"><div><span class="mini-label">SQLITE / USERS</span><h2>Registros fictícios do banco</h2></div><span class="pill">DADOS DE TESTE</span></div>
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>USUÁRIO</th><th>NOME DE EXIBIÇÃO</th><th>CARGO</th></tr></thead>
+  <tbody>{% for user in users %}<tr><td>{{ user.id }}</td><td>{{ user.username }}</td><td>{{ user.display_name }}</td><td><span class="role {{ 'admin-role' if user.role == 'ADMIN' else '' }}">{{ user.role }}</span></td></tr>{% endfor %}</tbody></table></div>
+</section>
+<section class="notice"><strong>O que observar:</strong> compare o resultado do login nos modos vulnerável e protegido. O modo protegido usa consultas parametrizadas, que é a correção recomendada.</section>
+<div class="bottom-actions">
+  <a class="ghost-btn" href="{{ url_for('index') }}">VOLTAR AO LOGIN</a>
+  <form method="post" action="{{ url_for('reset') }}" onsubmit="return confirm('Recriar o banco de demonstração?')"><button class="danger-btn">RESETAR LABORATÓRIO</button></form>
+</div>
+{% endblock %}

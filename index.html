@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow"><span></span> WEB SECURITY TRAINING / 001</div>
+  <h1>Entenda a falha.<br><em>Aprenda a corrigir.</em></h1>
+  <p class="subtitle">Um laboratório didático para comparar consultas SQL vulneráveis e consultas protegidas.</p>
+</section>
+
+<section class="login-layout">
+  <div class="panel login-panel">
+    <div class="panel-head"><div><span class="mini-label">AUTENTICAÇÃO</span><h2>Acessar laboratório</h2></div><span class="lock">▣</span></div>
+    <form method="post" autocomplete="off">
+      <label for="username">USUÁRIO</label>
+      <input id="username" name="username" value="{{ username }}" placeholder="Digite o usuário" required>
+      <label for="password">SENHA</label>
+      <input id="password" name="password" type="password" placeholder="Digite a senha" required>
+      <label for="mode">MODO DE CONSULTA</label>
+      <select id="mode" name="mode">
+        <option value="protected" {% if mode == 'protected' %}selected{% endif %}>Protegido — parâmetros SQL</option>
+        <option value="vulnerable" {% if mode == 'vulnerable' %}selected{% endif %}>Vulnerável — demonstração local</option>
+      </select>
+      <button class="primary-btn" type="submit">EXECUTAR LOGIN <span>→</span></button>
+    </form>
+    <div class="hint"><span>i</span> O modo vulnerável existe apenas para demonstrar o problema neste laboratório isolado.</div>
+  </div>
+
+  <aside class="panel info-panel">
+    <span class="mini-label">CONTAS FICTÍCIAS DO LAB</span>
+    <div class="account">
+      <div class="avatar admin-avatar">A</div>
+      <div><strong>admin</strong><small>Administrador do Lab</small></div>
+      <span class="role admin-role">ADMIN</span>
+    </div>
+    <div class="account">
+      <div class="avatar user-avatar">U</div>
+      <div><strong>aluno</strong><small>Usuário de Demonstração</small></div>
+      <span class="role">USER</span>
+    </div>
+    <div class="credentials">
+      <div><small>ADMIN / SENHA</small><b>admin / Admin123</b></div>
+      <div><small>USUÁRIO / SENHA</small><b>aluno / Aluno123</b></div>
+    </div>
+    <div class="db-status"><span class="status-dot"></span> SQLITE DATABASE <b>ONLINE</b></div>
+  </aside>
+</section>
+
+<section class="concept-grid">
+  <article class="concept"><span class="concept-num">01</span><h3>Vulnerável</h3><p>Mostra por que concatenar diretamente entradas do usuário em uma consulta é perigoso.</p></article>
+  <article class="concept"><span class="concept-num">02</span><h3>Protegido</h3><p>Usa parâmetros SQL para manter os dados separados da instrução SQL.</p></article>
+  <article class="concept"><span class="concept-num">03</span><h3>Compare</h3><p>Repita a mesma tentativa nos dois modos e observe a diferença no resultado.</p></article>
+</section>
+{% endblock %}
